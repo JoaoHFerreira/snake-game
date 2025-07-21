@@ -1,12 +1,20 @@
 from lib.custom_cycle import cycle, previous
 
+from enum import Enum
 import select
 import sys
 
 
+class Command(str, Enum):
+    RIGHT = "d"
+    LEFT = "a"
+    UP = "w"
+    DOWN = "s"
+
+
 class GameControl:
     def __init__(self, length, height):
-        self.last_pressed = "d"
+        self.last_pressed = Command.RIGHT
         self.y = height // 2
         self.x = length // 2
         self.x_range = cycle([value for value in range(1, length - 1)])
@@ -23,18 +31,18 @@ class GameControl:
 
     def _get_coordinates(self, command):
         match command:
-            case "d":
+            case Command.RIGHT:
                 self.x = next(self.x_range)
-                self.last_pressed = "d"
-            case "a":
+                self.last_pressed = Command.RIGHT
+            case Command.LEFT:
                 self.x = previous(self.x_range)
-                self.last_pressed = "a"
-            case "w":
+                self.last_pressed = Command.LEFT
+            case Command.UP:
                 self.y = previous(self.y_range)
-                self.last_pressed = "w"
-            case "s":
+                self.last_pressed = Command.UP
+            case Command.DOWN:
                 self.y = next(self.y_range)
-                self.last_pressed = "s"
+                self.last_pressed = Command.DOWN
             case _:
                 self._run_last_pressed()
 
