@@ -20,6 +20,7 @@ HeadCoordinates = namedtuple("head_coordinates", "x y")
 
 class GameControl:
     def __init__(self, length, height):
+        self.score = 0
         self.length = length
         self.height = height
         self.food_position = FoodPostion(x=0, y=0)
@@ -33,6 +34,7 @@ class GameControl:
         self._get_coordinates(command)
 
         if self._is_colision():
+            self.score += 1
             self._generate_food()
 
     def _centralize_axis(self, length, height):

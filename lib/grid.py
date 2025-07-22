@@ -8,13 +8,13 @@ class Grid:
         self.height = height
         self.snake = snake
 
-    def show_grid(self, head_coordinates, food_position):
+    def show_grid(self, head_coordinates, food_position, score):
         sys.stdout.write("\033[H\033[J")
         sys.stdout.flush()
 
         top = (self.length + 1) * "-"
         bottom = (self.length  + 1)* "-"
-        socore_view = f"SCORE: 100"
+        socore_view = f"SCORE: {score}"
         frame = self._get_grid_lines(head_coordinates, food_position)
 
         output = socore_view + "\n"
