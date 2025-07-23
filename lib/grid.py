@@ -1,4 +1,3 @@
-from enum import Enum
 import sys
 
 
@@ -13,7 +12,7 @@ class Grid:
         sys.stdout.flush()
 
         top = (self.length + 1) * "-"
-        bottom = (self.length  + 1)* "-"
+        bottom = (self.length + 1) * "-"
         socore_view = f"SCORE: {score}"
         frame = self._get_grid_lines(head_coordinates, food_position)
 
@@ -31,9 +30,9 @@ class Grid:
         for i in range(self.height):
             line_content = "|"
             for j in range(self.length):
-                if i == head_coordinates.y and j == head_coordinates.x:
+                if (j, i) == head_coordinates:
                     line_content += "o"
-                if i == food_position.y and j == food_position.x:
+                if (j, i) == food_position:
                     line_content += "*"
                 else:
                     line_content += " "
