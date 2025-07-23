@@ -21,6 +21,13 @@ class Snake:
         if len(self.body) == 1:
             self.body[0] = self.head_coordinates
 
+        elif len(self.body) == 2:
+            self.body = [self.head_coordinates, self.previous_position]
+
+        else:
+            self.body.pop()
+            self.body = [self.head_coordinates] + self.body
+
     def set_head_coordinates(self, x, y):
         self.head_coordinates = HeadCoordinates(
             x=x,

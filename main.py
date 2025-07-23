@@ -20,8 +20,12 @@ if __name__ == "__main__":
     while True:
         game_control.run_step()
         grid.show_grid(
-            game_control.snake.head_coordinates,
+            game_control.snake.body,
             game_control.food_position,
             game_control.score,
         )
+
+        if game_control.game_over:
+            grid.game_over()
+            break
         time.sleep(0.1)
